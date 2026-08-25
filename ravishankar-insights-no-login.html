@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ravishankar Insights — पढ़ाई • तैयारी • सफलता</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;700&family=Noto+Sans+Devanagari:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF7EE;
+    --ink:#1C2541;
+    --rule:#B9C4D8;
+    --margin-red:#8A2E2E;
+    --saffron:#E4972B;
+    --saffron-deep:#B9761A;
+    --maroon:#7A2E2E;
+    --stamp-green:#2F5D45;
+    --muted:#5B6478;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Noto Sans Devanagari','Inter',sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3,.display{
+    font-family:'Noto Serif Devanagari','Fraunces',serif;
+    color:var(--ink);
+    margin:0;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  .ruled{
+    background-image:linear-gradient(var(--rule) 1px, transparent 1px);
+    background-size:100% 34px;
+    position:relative;
+  }
+  .ruled::before{
+    content:"";
+    position:absolute; top:0; bottom:0; left:56px;
+    width:2px; background:var(--margin-red); opacity:.35;
+  }
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--rule);
+    padding:14px 20px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand .mark{
+    width:34px;height:34px;border-radius:50%;
+    background:var(--maroon); color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Noto Serif Devanagari',serif; font-weight:700; font-size:18px;
+  }
+  .brand-name{font-family:'Noto Serif Devanagari',serif; font-weight:700; font-size:18px;}
+  nav{display:none; gap:22px; font-size:14px; font-weight:500;}
+  nav a{border-bottom:2px solid transparent; padding-bottom:2px;}
+  nav a:hover{border-color:var(--saffron-deep);}
+  @media(min-width:800px){ nav{display:flex;} }
+  .menu-btn{
+    display:flex; background:none; border:1px solid var(--rule);
+    border-radius:8px; padding:8px 10px; font-size:14px; cursor:pointer;
+  }
+  @media(min-width:800px){ .menu-btn{display:none;} }
+
+  .hero{padding:56px 20px 40px; text-align:center;}
+  .eyebrow{
+    display:inline-block; font-size:13px; letter-spacing:.06em;
+    color:var(--maroon); font-weight:600; margin-bottom:14px;
+    border:1px dashed var(--maroon); border-radius:30px; padding:5px 14px;
+  }
+  .hero h1{font-size:clamp(30px,6vw,50px); font-weight:700; line-height:1.25;}
+  .hero .sub{max-width:560px; margin:16px auto 0; color:var(--muted); font-size:16px;}
+  .hero-ctas{margin-top:28px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
+  .btn{
+    padding:13px 26px; border-radius:6px; font-weight:600; font-size:15px;
+    border:1px solid transparent; cursor:pointer;
+  }
+  .btn-primary{background:var(--maroon); color:#fff;}
+  .btn-primary:hover{background:#601f1f;}
+  .btn-ghost{background:transparent; border-color:var(--ink); color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--paper);}
+
+  .admit-card{
+    max-width:640px; margin:44px auto 0; text-align:left;
+    background:#fff; border:1px solid var(--rule); border-radius:10px;
+    box-shadow:0 10px 30px rgba(28,37,65,.08);
+    overflow:hidden; position:relative;
+  }
+  .admit-card .strip{
+    background:var(--ink); color:var(--paper);
+    padding:10px 18px; font-size:12px; letter-spacing:.08em;
+    display:flex; justify-content:space-between; font-family:'Inter',sans-serif;
+  }
+  .admit-card .body{padding:18px 20px 22px; display:flex; gap:16px; align-items:center;}
+  .admit-card .photo{
+    width:64px;height:64px;border-radius:6px;background:var(--saffron);
+    flex-shrink:0; display:flex;align-items:center;justify-content:center;
+    color:#fff; font-size:24px;
+  }
+  .admit-card .info{flex:1;}
+  .admit-card .info .name{font-family:'Noto Serif Devanagari',serif; font-weight:700; font-size:18px;}
+  .admit-card .info .role{color:var(--muted); font-size:13px; margin-top:2px;}
+  .stamp{
+    position:absolute; right:16px; bottom:14px;
+    border:2px solid var(--stamp-green); color:var(--stamp-green);
+    border-radius:50%; width:64px; height:64px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:10px; font-weight:700; text-align:center; line-height:1.2;
+    transform:rotate(-12deg); opacity:.75;
+  }
+
+  section{padding:52px 20px;}
+  .section-inner{max-width:1000px; margin:0 auto;}
+  .section-head{margin-bottom:28px;}
+  .section-head .eyebrow{margin-bottom:8px;}
+  .section-head h2{font-size:clamp(22px,4vw,30px);}
+  .section-head p{color:var(--muted); margin-top:8px; font-size:15px;}
+
+  .note-wrap{
+    background:#fff; border:1px solid var(--rule); border-radius:10px;
+    padding:24px; position:relative;
+  }
+  .note-wrap h3{font-size:19px; margin-bottom:10px; margin-top:6px;}
+  .note-wrap .meta{font-size:13px; color:var(--muted); margin-bottom:14px;}
+  .note-wrap .content p{margin:0 0 10px; font-size:15px;}
+
+  .exam-grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+    gap:16px;
+  }
+  .exam-card{
+    background:#fff; border:1px solid var(--rule); border-radius:8px;
+    padding:18px; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .exam-card:hover{transform:translateY(-3px); box-shadow:0 8px 20px rgba(28,37,65,.10);}
+  .exam-card .icon{font-size:22px;}
+  .exam-card h4{font-family:'Noto Serif Devanagari',serif; font-size:16px; margin:10px 0 4px;}
+  .exam-card .desc{font-size:13px; color:var(--muted); margin-bottom:12px; min-height:34px;}
+  .exam-card .link{font-size:13px; font-weight:600; color:var(--maroon);}
+
+  .ai-box{
+    background:var(--ink); color:var(--paper); border-radius:12px;
+    padding:28px; display:flex; gap:20px; align-items:center; flex-wrap:wrap;
+  }
+  .ai-box .ai-icon{
+    width:52px;height:52px;border-radius:50%; background:var(--saffron);
+    display:flex;align-items:center;justify-content:center; font-size:24px; flex-shrink:0;
+  }
+  .ai-box h3{color:#fff; font-size:19px;}
+  .ai-box p{color:#C6CCDA; font-size:14px; margin:6px 0 0; max-width:480px;}
+  .ai-box .btn{margin-left:auto;}
+
+  footer{background:var(--ink); color:#C6CCDA; padding:40px 20px 24px; font-size:14px;}
+  .foot-inner{max-width:1000px; margin:0 auto;}
+  .foot-grid{display:grid; grid-template-columns:1fr; gap:24px;}
+  @media(min-width:700px){ .foot-grid{grid-template-columns:1.3fr 1fr 1fr;} }
+  .foot-grid h5{color:#fff; font-size:14px; margin-bottom:10px; font-weight:600;}
+  .foot-grid a{display:block; padding:3px 0; color:#C6CCDA;}
+  .foot-grid a:hover{color:#fff;}
+  .foot-bottom{
+    border-top:1px solid #34405F; margin-top:28px; padding-top:16px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:#8A93AC;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="mark">र</div>
+    <div class="brand-name">The Ravishankar Insights</div>
+  </div>
+  <nav>
+    <a href="#home">होम</a>
+    <a href="#notes">Notes</a>
+    <a href="#exams">Exams</a>
+    <a href="#syllabus">Syllabus</a>
+    <a href="#about">About</a>
+    <a href="#ai">Ravishankar AI</a>
+  </nav>
+  <button class="menu-btn">☰ मेनू</button>
+</header>
+
+<section class="hero ruled" id="home">
+  <span class="eyebrow">भारत की प्रमुख प्रतियोगी परीक्षाओं के लिए</span>
+  <h1>अपनी तैयारी को<br>एक दिशा दें</h1>
+  <p class="sub">BA, MA, UPSC, UPPCS, NET JRF, Railway, SSC और Banking — सभी के लिए Notes, PYQs और Syllabus एक ही जगह।</p>
+  <div class="hero-ctas">
+    <a class="btn btn-primary" href="#notes">Notes देखें</a>
+    <a class="btn btn-ghost" href="#exams">सभी Exams देखें</a>
+  </div>
+
+  <div class="admit-card">
+    <div class="strip"><span>STUDENT PROFILE — DEMO</span><span>ROLL NO. 000001</span></div>
+    <div class="body">
+      <div class="photo">🎓</div>
+      <div class="info">
+        <div class="name">आपका नाम यहाँ होगा</div>
+        <div class="role">Course: UPSC / UPPCS / NET JRF</div>
+      </div>
+    </div>
+    <div class="stamp">STUDY<br>READY</div>
+  </div>
+</section>
+
+<section id="notes">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">आज का Note</span>
+      <h2>Featured Study Note</h2>
+      <p>हर हफ्ते एक नया topic — पढ़ें, समझें, याद रखें।</p>
+    </div>
+    <div class="note-wrap">
+      <h3>भारतीय संविधान — भाग III: मौलिक अधिकार (संक्षिप्त परिचय)</h3>
+      <div class="meta">UPSC • UPPCS • NET JRF के लिए उपयोगी · 4 मिनट पढ़ें</div>
+      <div class="content">
+        <p>भारतीय संविधान का भाग III अनुच्छेद 12 से 35 तक मौलिक अधिकारों का वर्णन करता है। ये अधिकार नागरिकों को राज्य की मनमानी शक्ति से सुरक्षा देते हैं और न्यायपालिका द्वारा प्रवर्तनीय (enforceable) हैं।</p>
+        <p>छह मुख्य श्रेणियाँ हैं — समानता का अधिकार, स्वतंत्रता का अधिकार, शोषण के विरुद्ध अधिकार, धार्मिक स्वतंत्रता का अधिकार, सांस्कृतिक व शैक्षणिक अधिकार, और संवैधानिक उपचारों का अधिकार (अनुच्छेद 32)।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="exams" class="ruled">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">Student Portal</span>
+      <h2>अपनी परीक्षा चुनें</h2>
+      <p>हर exam के लिए Notes, Syllabus और PYQs एक ही जगह।</p>
+    </div>
+    <div class="exam-grid">
+      <div class="exam-card"><div class="icon">📘</div><h4>BA</h4><div class="desc">Notes, PYQs, Study Material</div><div class="link">Notes देखें →</div></div>
+      <div class="exam-card"><div class="icon">📕</div><h4>MA</h4><div class="desc">Notes, PYQs, Study Material</div><div class="link">Notes देखें →</div></div>
+      <div class="exam-card"><div class="icon">🏛️</div><h4>UPSC</h4><div class="desc">Prelims • Mains • Optional</div><div class="link">Notes देखें →</div></div>
+      <div class="exam-card"><div class="icon">🏛️</div><h4>UPPCS</h4><div class="desc">Prelims • Mains • Study Material</div><div class="link">Notes देखें →</div></div>
+      <div class="exam-card"><div class="icon">🎓</div><h4>NET JRF</h4><div class="desc">Paper 1 • Paper 2</div><div class="link">Notes देखें →</div></div>
+      <div class="exam-card"><div class="icon">🚆</div><h4>Railway</h4><div class="desc">Exam Materials</div><div class="link">Notes देखें →</div></div>
+      <div class="exam-card"><div class="icon">📖</div><h4>SSC</h4><div class="desc">Exam Materials</div><div class="link">Notes देखें →</div></div>
+      <div class="exam-card"><div class="icon">🏦</div><h4>Banking</h4><div class="desc">Exam Materials</div><div class="link">Notes देखें →</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="syllabus">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">एक ही जगह</span>
+      <h2>Syllabus — सभी परीक्षाओं के लिए</h2>
+      <p>हर exam का syllabus यहीं से खुलता है।</p>
+    </div>
+    <div class="exam-grid">
+      <div class="exam-card"><div class="icon">📘</div><h4>BA Syllabus</h4><div class="link">देखें →</div></div>
+      <div class="exam-card"><div class="icon">📕</div><h4>MA Syllabus</h4><div class="link">देखें →</div></div>
+      <div class="exam-card"><div class="icon">🏛️</div><h4>UPSC Syllabus</h4><div class="link">देखें →</div></div>
+      <div class="exam-card"><div class="icon">🏛️</div><h4>UPPCS Syllabus</h4><div class="link">देखें →</div></div>
+      <div class="exam-card"><div class="icon">📚</div><h4>NET JRF Syllabus</h4><div class="link">देखें →</div></div>
+      <div class="exam-card"><div class="icon">🚆</div><h4>Railway Syllabus</h4><div class="link">देखें →</div></div>
+      <div class="exam-card"><div class="icon">📝</div><h4>SSC Syllabus</h4><div class="link">देखें →</div></div>
+      <div class="exam-card"><div class="icon">🏦</div><h4>Banking Syllabus</h4><div class="link">देखें →</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">About Us</span>
+      <h2>हमारे बारे में</h2>
+      <p>The Ravishankar Insights की शुरुआत छात्रों को एक ही जगह भरोसेमंद Study Material देने के लक्ष्य से हुई।</p>
+    </div>
+    <div class="note-wrap">
+      <h3>Ravi Shankar Bhaskar</h3>
+      <div class="meta">Founder, The Ravishankar Insights</div>
+      <div class="content">
+        <p>यह वेबसाइट स्वतंत्र रूप से बनाई और संचालित की जाती है, ताकि BA, MA और प्रतियोगी परीक्षाओं (UPSC, UPPCS, NET JRF, Railway, SSC, Banking) की तैयारी कर रहे छात्रों को सही और updated content मिल सके। यहाँ का सारा content मूल (original) है।</p>
+        <p>किसी भी सुझाव, सुधार या सहयोग के लिए नीचे दिए गए Contact के माध्यम से संपर्क करें।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ai" class="ruled">
+  <div class="section-inner">
+    <div class="ai-box">
+      <div class="ai-icon">🤖</div>
+      <div>
+        <h3>Ravishankar AI — आपका Study Assistant</h3>
+        <p>संविधान, Current Affairs, Exam Strategy या कोई भी सामान्य सवाल — कभी भी पूछें।</p>
+      </div>
+      <a class="btn btn-primary" href="#">चैट शुरू करें</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div>
+        <h5>The Ravishankar Insights</h5>
+        <p style="color:#8A93AC; font-size:13px; max-width:280px;">Study • Learn • Prepare • Succeed — भारत की प्रमुख प्रतियोगी परीक्षाओं के लिए एक विश्वसनीय मंच।</p>
+      </div>
+      <div>
+        <h5>लिंक्स</h5>
+        <a href="#notes">Notes</a>
+        <a href="#exams">Student Portal</a>
+        <a href="#syllabus">Syllabus</a>
+        <a href="#about">About Us</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+      </div>
+      <div>
+        <h5>संपर्क</h5>
+        <a href="mailto:ravishankarkamal59@gmail.com">📧 ravishankarkamal59@gmail.com</a>
+        <a href="tel:6391024897">📞 6391024897</a>
+        <a href="contact.html">Contact Page</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© The Ravishankar Insights</span>
+      <span>Founder: Ravi Shankar Bhaskar</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
